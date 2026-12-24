@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:3001
+
+### 1. Register (jalankan sekali saja jika akun belum ada)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### 2. Login (token otomatis tersimpan ke variabel @login)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### 3. Ambil token dari response login
+@token = {{login.response.body.accessToken}}
+
+### 4. Tes AI Parse Product (dengan Gemini)
+POST {{baseUrl}}/ai/parse-product
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "text": "tambah Teh Botol Sosro SKU TB-01 harga 5 ribu stok 20 kategori Minuman"
+}
+
+### 5. Tes AI tanpa token (harus 401 Unauthorized)
+POST {{baseUrl}}/ai/parse-product
+Content-Type: application/json
+
+{
+  "text": "Indomie Goreng harga 3500 stok 50"
+}

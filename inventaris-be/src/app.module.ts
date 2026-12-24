@@ -10,7 +10,7 @@ import { AiModule } from './ai/ai.module.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
+    ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     CategoriesModule,
     ProductsModule,

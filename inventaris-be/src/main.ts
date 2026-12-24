@@ -8,7 +8,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.enableCors({ origin: 'http://localhost:5173' });
+
+  // Origin CORS dari env (bisa lebih dari satu, dipisah koma)
+  const corsOrigin = process.env.CORS_ORIGIN?.split(',').map((o) => o.trim());
+  app.enableCors({ origin: corsOrigin ?? 'http://localhost:5173' });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,6 +22,8 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  await app.listen(3001);
+  // Port otomatis dari Render atau fallback ke 3001 untuk lokal
+  const port = process.env.PORT ?? 3001;
+  await app.listen(port);
 }
 bootstrap();

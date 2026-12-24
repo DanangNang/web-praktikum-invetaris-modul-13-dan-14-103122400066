@@ -1,10 +1,10 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
-import express, { Request, Response } from 'express';
+import express from 'express';
 import helmet from 'helmet';
-import { AppModule } from '../src/app.module.js';
-import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter.js';
+import { AppModule } from '../dist/app.module.js';
+import { HttpExceptionFilter } from '../dist/common/filters/http-exception.filter.js';
 
 const server = express();
 let isInitialized = false;
@@ -32,7 +32,7 @@ async function bootstrap() {
     }
 }
 
-export default async function handler(req: Request, res: Response) {
+export default async function handler(req, res) {
     await bootstrap();
     return server(req, res);
 }

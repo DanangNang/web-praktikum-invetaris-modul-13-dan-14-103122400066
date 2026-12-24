@@ -1,7 +1,7 @@
 import type { Category, Product, ProductInput } from "./types";
 import { clearSession, getToken, UNAUTHORIZED_EVENT } from "./auth";
 
-const BASE_URL = "http://localhost:3001";
+const API_URL = import.meta.env.VITE_API_URL || 'https://webpro-inventaris-be.vercel.app';
 
 export interface AuthResponse {
   accessToken: string;
@@ -16,7 +16,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   if (options?.body) headers["Content-Type"] = "application/json";
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
 
   if (!res.ok) {
     // Token ada tetapi ditolak (kedaluwarsa/tidak valid): hapus sesi, kembali ke login
